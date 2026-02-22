@@ -3,11 +3,12 @@ const Schema = mongoose.Schema;
 const noteSchema = new Schema({
   title: {
     type: String,
-    require: true,
+    required: true,
     trim: true,
+    minlength: [1, "Title cannot be empty"],
     maxLength: [50, 'title can not be more than 50 characters']
   },
-  contents: {
+  content: {
     type: String,
     trim: true,
     default: '',
